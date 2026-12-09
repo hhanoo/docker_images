@@ -30,14 +30,6 @@ on:
         required: false
         default: "all"
 
-# =============================================================================
-# 중복 실행 방지
-# - 동일한 ref에 대해 워크플로우가 동시에 여러 번 실행되는 상황 방지
-# =============================================================================
-concurrency:
-  group: docker-build-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   # ===========================================================================
   # 변경 감지 Job
@@ -46,15 +38,15 @@ jobs:
   # - 출력: 빌드할 이미지 목록 JSON 배열
   # ===========================================================================
   detect-changes:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       has_images: ${{ steps.matrix.outputs.has_images }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       # =====================================================================
       # 변경 감지 및 매트릭스 생성
@@ -67,7 +59,7 @@ jobs:
       # push (자동 실행):
       #   - git diff로 변경된 파일 목록을 추출
       #   - 로컬 이미지: 각 이미지의 path와 비교하여 변경이 있는 이미지만 선별
-      #   - 외부 이미지: docker-images.json 항목이 직전 커밋과 달라진 이미지만 선별
+      #   - 외부 이미지: docker-images.json 항목이 push 이전 커밋(BEFORE)과 달라진 이미지만 선별
       #
       # 최종 결과를 JSON 매트릭스로 출력하여 reusable workflow에 전달
       # =====================================================================
@@ -76,6 +68,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           INPUT: ${{ github.event.inputs.images }}
+          BEFORE: ${{ github.event.before }}
         run: |
           DEFS=$(cat .github/docker-images.json)
 
@@ -87,15 +80,19 @@ jobs:
               SELECTED=$(echo "${DEFS}" | jq --argjson t "${TAGS}" '[.[] | select(.tag as $t | $ARGS.named.t | index($t))]' --jsonargs)
             fi
           else
-            CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || git diff --name-only HEAD)
+            if [[ -z "${BEFORE}" || "${BEFORE}" == "0000000000000000000000000000000000000000" ]]; then
+              CHANGED_FILES=$(git diff --name-only HEAD)
+            else
+              CHANGED_FILES=$(git diff --name-only "${BEFORE}" HEAD)
+            fi
 
             LOCAL=$(echo "${DEFS}" | jq --arg files "${CHANGED_FILES}" '
               ($files | split("\n") | map(select(length > 0))) as $f |
               [.[] | select(has("source_repo") | not)
-                   | select(.path as $p | $f | any(startswith($p)))]')
+                   | select(.path as $p | $f | any(startswith($p + "/")))]')
 
             if echo "${CHANGED_FILES}" | grep -qx '.github/docker-images.json'; then
-              OLD=$(git show HEAD~1:.github/docker-images.json 2>/dev/null || echo '[]')
+              OLD=$(git show "${BEFORE}:.github/docker-images.json" 2>/dev/null || echo '[]')
               REMOTE=$(jq -n --argjson new "${DEFS}" --argjson old "${OLD}" '
                 [$new[] | select(has("source_repo"))
                         | select(. as $e | ($old | map(select(.tag == $e.tag)) | first) != $e)]')
@@ -107,8 +104,8 @@ jobs:
           fi
 
           MATRIX=$(echo "${SELECTED}" | jq -c .)
-          echo "matrix=${MATRIX}" >> $GITHUB_OUTPUT
-          echo "has_images=$(echo "${MATRIX}" | jq -r 'if length > 0 then "true" else "false" end')" >> $GITHUB_OUTPUT
+          echo "matrix=${MATRIX}" >> "${GITHUB_OUTPUT}"
+          echo "has_images=$(echo "${MATRIX}" | jq -r 'if length > 0 then "true" else "false" end')" >> "${GITHUB_OUTPUT}"
 
   # ===========================================================================
   # Docker 이미지 빌드
@@ -117,7 +114,7 @@ jobs:
   build:
     needs: detect-changes
     if: needs.detect-changes.outputs.has_images == 'true'
-    uses: hhanoo/github-common/.github/workflows/docker-build-reusable.yml@main
+    uses: hhanoo/github-common/.github/workflows/docker-build-reusable.yml@overhaul-v1
     with:
       images: ${{ needs.detect-changes.outputs.matrix }}
     secrets:
