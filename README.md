@@ -20,27 +20,6 @@ ROS 2, CUDA, PyTorch 등을 포함한 개발 환경 제공
 
 > 상세: **[hhanoo/project](project/README.md)** (Docker Hub 개요)
 
-## ROS 2 이미지
-
-| Image                                                               | GPU | CUDA   | Ubuntu | Release |
-| ------------------------------------------------------------------- | :-: | ------ | ------ | ------- |
-| [ros/humble/cuda/12.5.1/gazebo](ros/humble/cuda/12.5.1/gazebo/)     |  O  | 12.5.1 | 22.04  | -       |
-| [ros/humble/cuda/12.5.1/harmonic](ros/humble/cuda/12.5.1/harmonic/) |  O  | 12.5.1 | 22.04  | -       |
-| [ros/humble/desktop](ros/humble/desktop/)                           |  -  | -      | 22.04  | -       |
-
-> 상세: **[hhanoo/ros](ros/README.md)** (Docker Hub 개요)
-
-## 시뮬레이션 이미지
-
-| Image                                                     | GPU | CUDA | Ubuntu | Release |
-| --------------------------------------------------------- | :-: | ---- | ------ | ------- |
-| [sim/isaac-sim/4.5.0-humble](sim/isaac-sim/4.5.0-humble/) |  O  | -    | 22.04  | -       |
-| [sim/isaac-sim/5.1.0-jazzy](sim/isaac-sim/5.1.0-jazzy/)   |  O  | -    | 24.04  | -       |
-| [sim/isaac-lab/4.5.0-humble](sim/isaac-lab/4.5.0-humble/) |  O  | -    | 22.04  | -       |
-| [sim/isaac-lab/5.1.0-jazzy](sim/isaac-lab/5.1.0-jazzy/)   |  O  | -    | 24.04  | -       |
-
-> 상세: **[hhanoo/sim](sim/README.md)** (Docker Hub 개요 및 실행 가이드)
-
 ## 요구사항
 
 - **Docker**: 최신 버전 권장

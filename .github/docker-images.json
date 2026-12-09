@@ -66,40 +66,5 @@
     "path": "docker",
     "source_repo": "hhanoo/Universal_Robots_ROS2",
     "source_ref": "v1.4.3"
-  },
-  {
-    "tag": "humble-cuda-12.5.1-gazebo",
-    "repo": "hhanoo/ros",
-    "path": "ros/humble/cuda/12.5.1/gazebo"
-  },
-  {
-    "tag": "humble-cuda-12.5.1-harmonic",
-    "repo": "hhanoo/ros",
-    "path": "ros/humble/cuda/12.5.1/harmonic"
-  },
-  {
-    "tag": "humble-desktop",
-    "repo": "hhanoo/ros",
-    "path": "ros/humble/desktop"
-  },
-  {
-    "tag": "isaac-sim-4.5.0-humble",
-    "repo": "hhanoo/sim",
-    "path": "sim/isaac-sim/4.5.0-humble"
-  },
-  {
-    "tag": "isaac-sim-5.1.0-jazzy",
-    "repo": "hhanoo/sim",
-    "path": "sim/isaac-sim/5.1.0-jazzy"
-  },
-  {
-    "tag": "isaac-lab-4.5.0-humble",
-    "repo": "hhanoo/sim",
-    "path": "sim/isaac-lab/4.5.0-humble"
-  },
-  {
-    "tag": "isaac-lab-5.1.0-jazzy",
-    "repo": "hhanoo/sim",
-    "path": "sim/isaac-lab/5.1.0-jazzy"
   }
 ]
