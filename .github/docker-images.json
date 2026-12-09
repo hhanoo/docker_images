@@ -59,5 +59,33 @@
     "path": "docker",
     "source_repo": "hhanoo/robust-marker-tending",
     "source_ref": "v1.1.0"
+  },
+  {
+    "tag": "workcell-server-scara",
+    "repo": "hhanoo/project",
+    "path": "docker",
+    "source_repo": "hhanoo/workcell_server_scara",
+    "source_ref": "v3.4.2"
+  },
+  {
+    "tag": "workcell-server-vision",
+    "repo": "hhanoo/project",
+    "path": "docker",
+    "source_repo": "hhanoo/workcell_server_vision",
+    "source_ref": "v3.2.0"
+  },
+  {
+    "tag": "workcell-server-manipulator",
+    "repo": "hhanoo/project",
+    "path": "docker",
+    "source_repo": "hhanoo/workcell_server_manipulator",
+    "source_ref": "v3.2.1"
+  },
+  {
+    "tag": "workcell-server-toolchanger",
+    "repo": "hhanoo/project",
+    "path": "docker",
+    "source_repo": "hhanoo/workcell_server_toolchanger",
+    "source_ref": "v3.0.0"
   }
 ]

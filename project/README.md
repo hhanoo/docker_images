@@ -17,6 +17,10 @@
 | `poc-korea-mecha`              | UR 로봇 기반 인장 시편 자동 머신 텐딩 시스템 |  O  | 12.1.1 | 20.04  | v2.0.2 |
 | `poc-sfsc-conveyor-system`     | UR 로봇 기반 가죽 분류 컨베이어 시스템       |  O  | 12.1.1 | 22.04  | -      |
 | `robust-marker-tending-humble` | Doosan 로봇 기반 마커+ICP 텐딩 시스템        |  O  | 12.5.1 | 22.04  | v1.1.0 |
+| `workcell-server-scara`        | 스카라 로봇 워크셀 서버                      |  -  | -      | 22.04  | v3.4.2 |
+| `workcell-server-vision`       | 비전 워크셀 서버                             |  -  | -      | 22.04  | v3.2.0 |
+| `workcell-server-manipulator`  | 매니퓰레이터 워크셀 서버                     |  -  | -      | 22.04  | v3.2.1 |
+| `workcell-server-toolchanger`  | 툴체인저 워크셀 서버                         |  -  | -      | 22.04  | v3.0.0 |
 
 ## 사용법
 
@@ -47,6 +51,18 @@ docker pull hhanoo/project:poc-sfsc-conveyor-system
 
 # 마커+ICP 텐딩 시스템
 docker pull hhanoo/project:robust-marker-tending-humble
+
+# 스카라 로봇 워크셀 서버
+docker pull hhanoo/project:workcell-server-scara
+
+# 비전 워크셀 서버
+docker pull hhanoo/project:workcell-server-vision
+
+# 매니퓰레이터 워크셀 서버
+docker pull hhanoo/project:workcell-server-manipulator
+
+# 툴체인저 워크셀 서버
+docker pull hhanoo/project:workcell-server-toolchanger
 ```
 
 ## 이미지 상세
@@ -104,6 +120,30 @@ docker pull hhanoo/project:robust-marker-tending-humble
 - **베이스**: `nvcr.io/nvidia/cuda:12.5.1-devel-ubuntu22.04`
 - **주요 기능**: CUDA 12.5.1, ROS 2 Humble, AprilTag + ICP 하이브리드 포즈 추정, Orbbec 카메라, Open3D, CycloneDDS
 - **GitHub**: https://github.com/hhanoo/robust-marker-tending
+
+### workcell-server-scara
+
+- **베이스**: `ros:humble-ros-base-jammy`
+- **주요 기능**: ROS 2 Humble, open62541 1.4.11.1 (OPC UA)
+- **GitHub**: https://github.com/hhanoo/workcell_server_scara
+
+### workcell-server-vision
+
+- **베이스**: `ros:humble-ros-base-jammy`
+- **주요 기능**: ROS 2 Humble, open62541 1.4.11.1 (OPC UA)
+- **GitHub**: https://github.com/hhanoo/workcell_server_vision
+
+### workcell-server-manipulator
+
+- **베이스**: `ros:humble-ros-base-jammy`
+- **주요 기능**: ROS 2 Humble, open62541 1.4.11.1 (OPC UA)
+- **GitHub**: https://github.com/hhanoo/workcell_server_manipulator
+
+### workcell-server-toolchanger
+
+- **베이스**: `ros:humble-ros-base-jammy`
+- **주요 기능**: ROS 2 Humble, open62541 1.4.11.1 (OPC UA)
+- **GitHub**: https://github.com/hhanoo/workcell_server_toolchanger
 
 ## 요구사항
 
