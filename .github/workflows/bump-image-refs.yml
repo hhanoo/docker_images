@@ -1,0 +1,60 @@
+# =============================================================================
+# 외부 이미지의 source_ref 를 소스 저장소의 최신 릴리즈로 매일 갱신하는 워크플로우
+#
+# 뒤처진 이미지가 있으면 auto/bump-image-refs 브랜치로 PR 하나를 열거나 갱신하고,
+# 모두 최신이면 열려 있는 PR을 닫음
+# =============================================================================
+name: Bump Image Refs
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 한국 시간 09:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: auto/bump-image-refs
+      SUMMARY: /tmp/bump-summary.md
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # ---- 최신 릴리즈 조회와 파일 갱신 ----
+      - name: Bump refs
+        env:
+          GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+        run: bash .github/scripts/bump_image_refs.sh . "${SUMMARY}"
+
+      # ---- PR 정리 ----
+      - name: Sync pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR=$(gh pr list --head "${BRANCH}" --state open --json number --jq '.[0].number // empty')
+
+          if [[ ! -s "${SUMMARY}" ]]; then
+            [[ -z "${PR}" ]] || gh pr close "${PR}" --delete-branch
+            exit 0
+          fi
+
+          npx --yes prettier@3 --write README.md project/README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH}"
+          git add .github/docker-images.json README.md project/README.md
+          git commit -m "[chore] Bump image refs to their latest releases"
+          git push -f origin "${BRANCH}"
+
+          if [[ -z "${PR}" ]]; then
+            gh pr create --base "${GITHUB_REF_NAME}" --head "${BRANCH}" \
+              --title "[chore] Bump image refs to their latest releases" --body-file "${SUMMARY}"
+          else
+            gh pr edit "${PR}" --body-file "${SUMMARY}"
+          fi
