@@ -4,7 +4,7 @@
     "repo": "hhanoo/project",
     "path": "docker",
     "source_repo": "hhanoo/AprilTag_Pose_ROS2",
-    "source_ref": "v3.4.1"
+    "source_ref": "v3.4.0"
   },
   {
     "tag": "gripper-manager",
