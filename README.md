@@ -7,7 +7,7 @@ ROS 2, CUDA, PyTorch 등을 포함한 개발 환경 제공
 
 | Image                                                                           | GPU | CUDA   | Ubuntu | Release |
 | ------------------------------------------------------------------------------- | :-: | ------ | ------ | ------- |
-| [apriltag-pose-ros2-humble](https://github.com/hhanoo/AprilTag_Pose_ROS2)       |  -  | -      | 22.04  | v3.4.1  |
+| [apriltag-pose-ros2-humble](https://github.com/hhanoo/AprilTag_Pose_ROS2)       |  -  | -      | 22.04  | v3.4.2  |
 | [gripper-manager](https://github.com/hhanoo/Gripper_manager)                    |  -  | -      | -      | v1.1.0  |
 | [hand-eye-calibration-humble](https://github.com/hhanoo/hand-eye_calibration)   |  O  | 12.5.1 | 22.04  | v1.4.0  |
 | [manipulator-manager](https://github.com/hhanoo/Manipulator_manager)            |  -  | -      | 22.04  | v1.0.1  |
