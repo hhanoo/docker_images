@@ -19,6 +19,8 @@ ROS 2, CUDA, PyTorch 등을 포함한 개발 환경 제공
 
 > 상세: **[hhanoo/project](project/README.md)** (Docker Hub 개요)
 
+공개 저장소는 60일 동안 활동이 없으면 예약 실행이 꺼지며, GitHub 알림을 받으면 `gh workflow enable bump-image-refs.yml -R hhanoo/docker_images`로 다시 켭니다.
+
 ## 요구사항
 
 - **Docker**: 최신 버전 권장

@@ -5,6 +5,7 @@
 # 사용법: bash bump_image_refs.sh <저장소 루트> <요약 파일>
 #   - .github/docker-images.json 의 source_ref, README.md, project/README.md 를 수정
 #   - 뒤처진 항목이 있을 때만 요약 파일에 표를 씀 (바뀐 것이 있는지는 요약 파일이 비었는지로 판단)
+#   - 환경 변수 FAILED_FILE 이 있으면 조회에 실패한 source_repo 를 한 줄씩 덧붙임 (기본 /dev/null)
 #   - 인증은 호출하는 쪽의 GH_TOKEN, 종료 코드는 0, 단 조회 대상이 있는데 전부 실패하면 1 (PR 정리 전에 워크플로를 실패시킴)
 # =============================================================================
 set -euo pipefail
@@ -23,6 +24,7 @@ while IFS=$'\t' read -r tag repo old; do
   targets=$((targets + 1))
   if ! new=$(gh api "repos/${repo}/releases/latest" --jq .tag_name 2> /dev/null) || [[ -z "${new}" ]]; then
     echo "[WARN] ${repo}: latest release lookup failed"
+    echo "${repo}" >> "${FAILED_FILE:-/dev/null}"
     continue
   fi
   ok=$((ok + 1))

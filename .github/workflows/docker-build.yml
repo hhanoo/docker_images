@@ -84,7 +84,7 @@ jobs:
             fi
           else
             if [[ -z "${BEFORE}" || "${BEFORE}" == "0000000000000000000000000000000000000000" ]]; then
-              CHANGED_FILES=$(git diff --name-only HEAD)
+              CHANGED_FILES=$(git diff-tree --no-commit-id --name-only -r HEAD)
             else
               CHANGED_FILES=$(git diff --name-only "${BEFORE}" HEAD)
             fi

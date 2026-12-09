@@ -69,11 +69,13 @@ test_bumps_one() {
 test_skips_failed_lookup() {
   setup skips_failed
   sed -i 's#^hhanoo/POC_Daekeum .*#hhanoo/POC_Daekeum fail#; s#^hhanoo/Gripper_manager .*#hhanoo/Gripper_manager v1.2.0#' "${FAKE_GH_MAP}"
+  export FAILED_FILE="${T}/failed.txt"
   run
   grep -q '\[WARN\] hhanoo/POC_Daekeum' "${T}/out.log"
   [[ "$(jq -r '.[] | select(.source_repo == "hhanoo/POC_Daekeum") | .source_ref' "${T}/.github/docker-images.json")" == v2.0.0 ]]
   [[ "$(jq -r '.[] | select(.source_repo == "hhanoo/Gripper_manager") | .source_ref' "${T}/.github/docker-images.json")" == v1.2.0 ]]
   grep -q 'POC_Daekeum.*v2.0.0' "${T}/README.md"
+  [[ "$(cat "${FAILED_FILE}")" == hhanoo/POC_Daekeum ]]
 }
 
 test_fails_when_all_lookups_fail() {

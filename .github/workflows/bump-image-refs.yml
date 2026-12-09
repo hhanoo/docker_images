@@ -18,9 +18,13 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-latest
+    concurrency:
+      group: bump-image-refs
+      cancel-in-progress: false
     env:
       BRANCH: auto/bump-image-refs
       SUMMARY: /tmp/bump-summary.md
+      FAILED_FILE: /tmp/bump-failed.txt
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,7 +48,7 @@ jobs:
             exit 0
           fi
 
-          npx --yes prettier@3 --write README.md project/README.md
+          npx --yes prettier@3.6.2 --write README.md project/README.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "${BRANCH}"
@@ -58,3 +62,12 @@ jobs:
           else
             gh pr edit "${PR}" --body-file "${SUMMARY}"
           fi
+
+      # ---- 조회 실패한 저장소가 있으면 PR 정리 뒤에 실패 처리 ----
+      - name: Fail on lookup errors
+        run: |
+          [[ -s "${FAILED_FILE}" ]] || exit 0
+          while read -r repo; do
+            echo "::error::Latest release lookup failed: ${repo}"
+          done < "${FAILED_FILE}"
+          exit 1
