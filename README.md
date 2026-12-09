@@ -1,6 +1,6 @@
 # Docker Images
 
-로보틱스 및 시뮬레이션등 프로젝트를 위한 Docker 이미지 모음
+로보틱스 프로젝트를 위한 Docker 이미지 모음
 ROS 2, CUDA, PyTorch 등을 포함한 개발 환경 제공
 
 ## 프로젝트 이미지
