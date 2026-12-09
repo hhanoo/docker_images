@@ -76,13 +76,23 @@ test_skips_failed_lookup() {
   grep -q 'POC_Daekeum.*v2.0.0' "${T}/README.md"
 }
 
+test_fails_when_all_lookups_fail() {
+  setup all_fail
+  sed -i 's# .*# fail#' "${FAKE_GH_MAP}"
+  rc=0
+  run || rc=$?
+  [[ "${rc}" == 1 ]]
+  grep -q '\[ERROR\] All latest release lookups failed' "${T}/out.log"
+  same .github/docker-images.json && same README.md && same project/README.md
+}
+
 # if 조건 안에서는 set -e 가 꺼지므로 시험마다 별도 bash 로 실행
 if [[ -n "${1:-}" ]]; then
   "$1"
   exit 0
 fi
 fail=0
-for t in test_no_change test_bumps_one test_skips_failed_lookup; do
+for t in test_no_change test_bumps_one test_skips_failed_lookup test_fails_when_all_lookups_fail; do
   if bash "${BASH_SOURCE[0]}" "${t}"; then echo "PASS ${t}"; else echo "FAIL ${t}"; fail=1; fi
 done
 exit "${fail}"
