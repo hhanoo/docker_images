@@ -1,0 +1,32 @@
+# =============================================================================
+# 자체 검사
+#
+# 목적:
+#   - 워크플로 문법(actionlint), 셸 스크립트(shellcheck), 단위 시험 실행
+# =============================================================================
+name: Lint
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: actionlint
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color
+
+      - name: shellcheck
+        run: shellcheck .github/scripts/*.sh
+
+      - name: Tests
+        run: |
+          git config --global user.name ci
+          git config --global user.email ci@example.invalid
+          bash .github/scripts/test_bump_image_refs.sh
