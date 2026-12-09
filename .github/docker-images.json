@@ -59,12 +59,5 @@
     "path": "docker",
     "source_repo": "hhanoo/robust-marker-tending",
     "source_ref": "v1.1.0"
-  },
-  {
-    "tag": "universal-robots-ros2-humble",
-    "repo": "hhanoo/project",
-    "path": "docker",
-    "source_repo": "hhanoo/Universal_Robots_ROS2",
-    "source_ref": "v1.4.3"
   }
 ]
