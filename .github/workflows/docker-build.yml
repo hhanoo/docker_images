@@ -117,7 +117,7 @@ jobs:
   build:
     needs: detect-changes
     if: needs.detect-changes.outputs.has_images == 'true'
-    uses: hhanoo/github-common/.github/workflows/docker-build-reusable.yml@overhaul-v1
+    uses: hhanoo/github-common/.github/workflows/docker-build-reusable.yml@v1
     with:
       images: ${{ needs.detect-changes.outputs.matrix }}
     secrets:
