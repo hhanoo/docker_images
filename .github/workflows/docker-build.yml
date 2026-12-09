@@ -39,6 +39,8 @@ jobs:
   # ===========================================================================
   detect-changes:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       has_images: ${{ steps.matrix.outputs.has_images }}
@@ -47,6 +49,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       # =====================================================================
       # 변경 감지 및 매트릭스 생성
