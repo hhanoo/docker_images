@@ -57,7 +57,7 @@ docker pull hhanoo/project:universal-robots-ros2-humble
 
 ### apriltag-pose-ros2-humble
 
-- **베이스**: `hhanoo/ros:humble-desktop`
+- **베이스**: `osrf/ros:humble-desktop`
 - **주요 기능**: AprilTag 포즈 추정, Modbus 통신, USB 카메라, OpenCV, PyQt5, ROS 2 Humble
 - **GitHub**: https://github.com/hhanoo/AprilTag_Pose_ROS2
 
@@ -81,7 +81,7 @@ docker pull hhanoo/project:universal-robots-ros2-humble
 
 ### marker-pose-benchmark-humble
 
-- **베이스**: `hhanoo/ros:humble-desktop`
+- **베이스**: `osrf/ros:humble-desktop`
 - **주요 기능**: AprilTag 포즈 벤치마크, UR 로봇 드라이버, RealSense, OpenCV, PyQt5, ROS 2 control
 - **GitHub**: https://github.com/hhanoo/marker_pose_benchmark
 
@@ -111,7 +111,7 @@ docker pull hhanoo/project:universal-robots-ros2-humble
 
 ### universal-robots-ros2-humble
 
-- **베이스**: `hhanoo/ros:humble-desktop`
+- **베이스**: `osrf/ros:humble-desktop`
 - **주요 기능**: UR 로봇 드라이버, ros2-control, Pilz 산업용 모션 플래너, Qt6 GUI, Modbus 통신, Eigen3, ROS 2 Humble
 - **GitHub**: https://github.com/hhanoo/Universal_Robots_ROS2
 
