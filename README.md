@@ -18,7 +18,7 @@ ROS 2, CUDA, PyTorch 등을 포함한 개발 환경 제공
 | [robust-marker-tending-humble](https://github.com/hhanoo/robust-marker-tending)      |  O  | 12.5.1 | 22.04  | v1.1.0  |
 | [workcell-server-scara](https://github.com/hhanoo/workcell_server_scara)             |  -  | -      | 22.04  | v3.4.2  |
 | [workcell-server-vision](https://github.com/hhanoo/workcell_server_vision)           |  -  | -      | 22.04  | v3.2.0  |
-| [workcell-server-manipulator](https://github.com/hhanoo/workcell_server_manipulator) |  -  | -      | 22.04  | v3.2.1  |
+| [workcell-server-manipulator](https://github.com/hhanoo/workcell_server_manipulator) |  -  | -      | 22.04  | v3.2.2  |
 | [workcell-server-toolchanger](https://github.com/hhanoo/workcell_server_toolchanger) |  -  | -      | 22.04  | v3.0.0  |
 
 > 상세: **[hhanoo/project](project/README.md)** (Docker Hub 개요)
