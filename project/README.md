@@ -19,7 +19,7 @@
 | `robust-marker-tending-humble` | Doosan 로봇 기반 마커+ICP 텐딩 시스템        |  O  | 12.5.1 | 22.04  | v1.1.0 |
 | `workcell-server-scara`        | 스카라 로봇 워크셀 서버                      |  -  | -      | 22.04  | v3.4.2 |
 | `workcell-server-vision`       | 비전 워크셀 서버                             |  -  | -      | 22.04  | v3.2.0 |
-| `workcell-server-manipulator`  | 매니퓰레이터 워크셀 서버                     |  -  | -      | 22.04  | v3.2.1 |
+| `workcell-server-manipulator`  | 매니퓰레이터 워크셀 서버                     |  -  | -      | 22.04  | v3.2.2 |
 | `workcell-server-toolchanger`  | 툴체인저 워크셀 서버                         |  -  | -      | 22.04  | v3.0.0 |
 
 ## 사용법

@@ -79,7 +79,7 @@
     "repo": "hhanoo/project",
     "path": "docker",
     "source_repo": "hhanoo/workcell_server_manipulator",
-    "source_ref": "v3.2.1"
+    "source_ref": "v3.2.2"
   },
   {
     "tag": "workcell-server-toolchanger",
